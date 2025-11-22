@@ -2,7 +2,7 @@ import mongoose from "mongoose";
 
 const callCodeSchema = new mongoose.Schema(
   {
-    uniqueid: { type: String, required: true },  
+    uniqueid: { type: String, required: true, unique: true },  
     code: { type: String, required: true },
     type: { type: String, enum: ["ussd", "number"], required: true },
     simSlot: { type: Number, required: true },
@@ -11,6 +11,5 @@ const callCodeSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-callCodeSchema.index({ uniqueid: 1 }, { unique: true });
-
-export default mongoose.models.CallCode || mongoose.model("CallCode", callCodeSchema);
+export default mongoose.models.CallCode ||
+  mongoose.model("CallCode", callCodeSchema);

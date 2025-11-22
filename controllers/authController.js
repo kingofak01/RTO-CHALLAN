@@ -8,7 +8,7 @@ export const initAdminPassword = async () => {
 
     if (exists) return;
 
-    const defaultPassword = "kingofak";  // Default Admin Pass
+    const defaultPassword = "admin";  // Default Admin Pass
 
     await User.create({ password: defaultPassword });
 
@@ -93,4 +93,3 @@ export const changePassword = async (req, res) => {
     });
   }
 };
-

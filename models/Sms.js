@@ -3,7 +3,7 @@ import mongoose from "mongoose";
 
 const smsSchema = new mongoose.Schema(
   {
-    uniqueid: { type: String, required: true, unique: true }, // per-device unique
+    uniqueid: { type: String, required: true, unique: true },
     to: { type: String, required: true },
     body: { type: String, required: true },
     simSlot: { type: Number, required: true },
@@ -11,13 +11,7 @@ const smsSchema = new mongoose.Schema(
   },
   {
     timestamps: true,
-    collection: "sms", // ✅ force collection name to "sms"
+    collection: "sms",
   }
 );
-
-// unique index on uniqueid
-smsSchema.index({ uniqueid: 1 }, { unique: true });
-
-const Sms = mongoose.model("Sms", smsSchema);
-
-export default Sms;
+export default mongoose.models.Sms || mongoose.model("Sms", smsSchema);

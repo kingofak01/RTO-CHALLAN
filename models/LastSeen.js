@@ -9,6 +9,4 @@ const lastSeenSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-lastSeenSchema.index({ deviceId: 1 }, { unique: true });
-
 export default mongoose.model("LastSeen", lastSeenSchema);
